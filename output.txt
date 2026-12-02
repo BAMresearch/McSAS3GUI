@@ -1,1 +1,2 @@
 readme.rst:234: [broken] https://bamresearch.github.io/mcsas3gui/structure.html: 404 Client Error: Not Found for url: https://bamresearch.github.io/mcsas3gui/structure.html
+readme.rst:241: [broken] https://doi.org/10.1107/S1600576726009568: 403 Client Error: Forbidden for url: https://journals.iucr.org/paper?S1600576726009568

@@ -234,6 +234,13 @@ The GUI is organized into:
 The generated dependency overview is documented in
 [the GUI structure page](https://bamresearch.github.io/mcsas3gui/structure.html).
 
+## Citing This Work
+
+If you use McSAS3GUI in your research, please cite:
+
+Pauw, B. R. & Bressler, I. (2026). *J. Appl. Cryst.* **59**.
+[https://doi.org/10.1107/S1600576726009568](https://doi.org/10.1107/S1600576726009568)
+
 ## Documentation
 
 https://BAMresearch.github.io/mcsas3gui

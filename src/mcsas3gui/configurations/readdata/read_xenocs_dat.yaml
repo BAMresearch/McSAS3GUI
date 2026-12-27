@@ -1,0 +1,10 @@
+# Xenocs .dat files, contributed by DMBalazs (https://github.com/BAMresearch/McSAS3GUI/issues/15)
+nbins: 100
+dataRange: [0.0, .inf]
+QUnits: "1/angstrom"
+IUnits: "1/(mm sr)"
+csvargs:
+  sep: \s+
+  comment: "#"
+  header: 0 # the single line of column headings after the "#" comment lines, replaced by the names below
+  names: [Q, I, ISigma]

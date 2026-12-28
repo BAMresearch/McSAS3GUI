@@ -5,9 +5,14 @@ from pathlib import Path
 import pytest
 import yaml
 
+from mcsas3gui.gui.mcsas3_bridge import prepare_processing_from_file, processing_frames_from_processing
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_Q_UNITS = "1/nm"
 EXPECTED_I_UNITS = "1/(m sr)"
+
+# Silica measurement contributed by DMBalazs (https://github.com/BAMresearch/McSAS3GUI/issues/15)
+XENOCS_DATA_FILE = REPO_ROOT / "tests/data/silica_0_00004_2D_sum_azimAvg_sub.dat"
 
 READ_CONFIGURATION_PATHS = [
     REPO_ROOT / "read_configurations/read_nxs_with_omit_QSD.yaml",
@@ -54,6 +59,18 @@ def test_shipped_read_configurations_declare_source_units(config_path: Path):
 
     assert config["QUnits"] == EXPECTED_Q_UNITS
     assert config["IUnits"] == EXPECTED_I_UNITS
+
+
+def test_xenocs_read_configuration_loads_and_converts_units():
+    config = _load_yaml_mapping(REPO_ROOT / "src/mcsas3gui/configurations/readdata/read_xenocs_dat.yaml")
+
+    raw = processing_frames_from_processing(prepare_processing_from_file(XENOCS_DATA_FILE, config)).raw
+
+    # Every data row must survive, including the first one after the column headings.
+    # 1/angstrom -> 1/nm is a factor 10, 1/(mm sr) -> 1/(m sr) a factor 1000
+    assert len(raw) == 445
+    assert raw.iloc[0][["Q", "I", "ISigma"]].tolist() == pytest.approx([0.03141, 534752.565, 4436.19284])
+    assert raw.iloc[-1][["Q", "I", "ISigma"]].tolist() == pytest.approx([0.78528, 21.9511952, 5.8657638])
 
 
 @pytest.mark.parametrize("prefab_path", PREFAB_CONFIGURATION_PATHS, ids=_path_id)

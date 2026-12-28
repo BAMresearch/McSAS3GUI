@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## v0.3.2 (2026-12-28)
+
+### Bug fixes
+
+* fix: require McSAS3 1.4.2, which keeps the lowest-Q point when rebinning ([`410a9b9`](https://github.com/BAMresearch/McSAS3GUI/commit/410a9b9775501a415c166bb2ae27d61e8f8077ac))
+
+* fix: add a read configuration for Xenocs .dat files (#15) ([`1ef7ad3`](https://github.com/BAMresearch/McSAS3GUI/commit/1ef7ad3b49364da654f239855a1dce27685487d9))
+
+### Documentation
+
+* docs: add published literature citation ([`a166807`](https://github.com/BAMresearch/McSAS3GUI/commit/a166807c41ab571b5691be022528bfc0ed4f4505))
+
 ## v0.3.1 (2026-09-11)
 
 ### Bug fixes
